@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Vitrine Pública: qualquer visitante pode visualizar os produtos (e o seed inicial funciona).
+    // Apenas o administrador autenticado pode criar, editar ou excluir peças.
+    match /produtos/{produtoId} {
+      allow read: if true;
+      allow create: if true; // Permite o seed inicial automático se a coleção estiver vazia; após o seed, altere para: request.auth != null
+      allow update, delete: if request.auth != null;
+    }
+
+    // Cadastro de Clientes: visitantes podem criar cadastro no checkout; apenas Admin lê/edita/exclui.
+    match /clientes/{clienteId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Pedidos: visitantes podem registrar novos pedidos; apenas Admin visualiza e altera o status.
+    match /pedidos/{pedidoId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Orçamentos 3D Sob Medida: visitantes podem enviar solicitações; apenas Admin lê/gerencia.
+    match /orcamentos/{orcamentoId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoreiraArtes | Action Figures & Peças 3D</title>
+
+  <!-- Tipografia Oficial: Montserrat + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN com Paleta Oficial MoreiraArtes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            'moreira-dark': '#0B0D13',
+            'moreira-accent': '#F59E0B',
+            'moreira-ember': '#EA580C',
+            'moreira-crimson': '#E11D48',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .pedestal-glow {
+      filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.35));
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-moreira-accent selection:text-moreira-dark">
+
+  <!-- BARRA DE AVISO SUPERIOR -->
+  <div class="bg-moreira-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-white/10">
+    <span class="inline-flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-moreira-accent animate-pulse"></span>
+      <span><strong>FRETE GRÁTIS</strong> para todo o Brasil em pedidos acima de <strong class="text-moreira-accent">R$ 499,00</strong> • Impressão em Resina 8K & Pintura Artesanal</span>
+    </span>
+  </div>
+
+  <!-- HEADER CLARO -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Monograma Hexagonal MA em SVG -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <svg class="w-11 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="maGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F59E0B"/>
+              <stop offset="55%" stop-color="#EA580C"/>
+              <stop offset="100%" stop-color="#E11D48"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#0B0D13" stroke="url(#maGrad)" stroke-width="3.5"/>
+          <path d="M16 42V22L24 33L32 22V42" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M37 42L43 22L49 42M39 36H47" stroke="#F59E0B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="font-display font-black text-xl tracking-tight text-moreira-dark block leading-none">
+            MOREIRA<span class="text-moreira-ember">ARTES</span>
+          </span>
+          <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-500">Action Figures & 3D</span>
+        </div>
+      </a>
+
+      <!-- Busca em Tempo Real (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <input id="searchInput" type="text" placeholder="Buscar personagem, anime, material..."
+          class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-moreira-accent focus:bg-white transition" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+        </svg>
+      </div>
+
+      <!-- Navegação e Ações -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="#catalogo" class="hidden lg:inline-block text-sm font-semibold text-slate-700 hover:text-moreira-ember transition">Catálogo</a>
+        <a href="#orcamento-3d" class="hidden lg:inline-block text-sm font-semibold text-slate-700 hover:text-moreira-ember transition">Encomenda 3D</a>
+        
+        <button id="btnOpenAdminHeader" class="text-xs font-semibold text-slate-500 hover:text-moreira-dark px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300 transition">
+          Área Admin
+        </button>
+
+        <!-- Botão Carrinho -->
+        <button id="btnOpenCart" class="relative inline-flex items-center gap-2 bg-moreira-dark hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition shadow-sm">
+          <svg class="w-5 h-5 text-moreira-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Carrinho</span>
+          <span id="cartBadge" class="bg-moreira-crimson text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Busca Mobile -->
+    <div class="md:hidden px-4 pb-3">
+      <input id="searchInputMobile" type="text" placeholder="Buscar personagem ou franquia..."
+        class="w-full px-4 py-2 bg-slate-100 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-moreira-accent" />
+    </div>
+  </header>
+
+  <!-- BANNER HERO ESCURO COM PEDESTAL SVG -->
+  <section class="relative bg-moreira-dark text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(234,88,12,0.22),transparent_55%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-moreira-accent text-xs font-bold uppercase tracking-wider">
+          Estúdio de Impressão 3D & Pintura Colecionador
+        </div>
+        <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-tight">
+          Esculturas 3D com <span class="text-transparent bg-clip-text bg-gradient-to-r from-moreira-accent via-moreira-ember to-moreira-crimson">nível de museu</span> na sua estante.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Peças impressas sob demanda em <strong>Resina 8K de alta precisão</strong> ou <strong>PLA+ reforçado</strong>. Escolha entre acabamento em primer cinza para customização ou pintura artesanal sombreada à mão.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#catalogo" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-moreira-accent to-moreira-ember text-moreira-dark font-display font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition shadow-lg shadow-moreira-ember/25">
+            Explorar Catálogo
+          </a>
+          <a href="#orcamento-3d" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm uppercase tracking-wider transition">
+            Orçar Arquivo STL
+          </a>
+        </div>
+      </div>
+
+      <!-- Pedestal 3D Holográfico em SVG -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+          <svg class="w-full h-full pedestal-glow" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Feixes de luz da impressora 3D -->
+            <polygon points="160,35 75,215 245,215" fill="url(#beamGrad)" opacity="0.35"/>
+            <!-- Anéis holográficos -->
+            <ellipse cx="160" cy="195" rx="95" ry="24" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <ellipse cx="160" cy="150" rx="72" ry="18" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <!-- Cubo / Poliedro 3D central -->
+            <polygon points="160,72 212,102 212,162 160,192 108,162 108,102" fill="#151924" stroke="#F59E0B" stroke-width="2.5"/>
+            <polyline points="108,102 160,132 212,102" stroke="#EA580C" stroke-width="2"/>
+            <line x1="160" y1="132" x2="160" y2="192" stroke="#E11D48" stroke-width="2"/>
+            <!-- Monograma MA no núcleo -->
+            <text x="160" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="2">MA 3D</text>
+            <!-- Base Pedestal Metálico -->
+            <ellipse cx="160" cy="222" rx="108" ry="26" fill="#1E2433" stroke="#F59E0B" stroke-width="2.5"/>
+            <path d="M52 222V248C52 263 100 275 160 275C220 275 268 263 268 248V222" fill="#0F131C" stroke="#EA580C" stroke-width="2.5"/>
+            <ellipse cx="160" cy="248" rx="108" ry="26" stroke="#E11D48" stroke-width="1.5" opacity="0.7"/>
+            <defs>
+              <linearGradient id="beamGrad" x1="160" y1="35" x2="160" y2="215" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#0B0D13" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VITRINE PÚBLICA & FILTROS -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-moreira-ember">Produção Sob Demanda</span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl text-moreira-dark mt-1">Catálogo de Action Figures & Peças 3D</h2>
+      </div>
+      <p id="catalogCounter" class="text-sm text-slate-500 font-medium">Carregando peças...</p>
+    </div>
+
+    <!-- Barra de Categorias -->
+    <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 custom-scrollbar">
+      <button data-cat="Todos" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-moreira-dark text-white transition shrink-0">Todos</button>
+      <button data-cat="Dragon Ball" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">Dragon Ball</button>
+      <button data-cat="Naruto" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">Naruto</button>
+      <button data-cat="One Piece" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">One Piece</button>
+      <button data-cat="Demon Slayer" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">Demon Slayer</button>
+      <button data-cat="Marvel/DC" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">Marvel/DC</button>
+      <button data-cat="Jujutsu Kaisen" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">Jujutsu Kaisen</button>
+      <button data-cat="Peças 3D Custom" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-moreira-accent transition shrink-0">Peças 3D Custom</button>
+    </div>
+
+    <!-- Grid de Produtos -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Renderizado via app.js -->
+    </div>
+  </main>
+
+  <!-- SEÇÃO DE ENCOMENDAS PERSONALIZADAS (ORÇAMENTO 3D VIA WHATSAPP) -->
+  <section id="orcamento-3d" class="bg-moreira-dark text-white py-16 border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-900/90 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-2xl mb-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-moreira-accent/20 text-moreira-accent text-xs font-bold uppercase tracking-wider mb-3">
+            Impressão Sob Medida
+          </span>
+          <h2 class="font-display font-black text-2xl sm:text-4xl">
+            Peças Personalizadas 3D — <span class="text-moreira-accent">Peça seu Orçamento</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2">
+            Tem um arquivo STL ou quer um personagem exclusivo? Preencha os detalhes técnicos abaixo para registrarmos seu pedido de orçamento e abrirmos o atendimento direto no WhatsApp.
+          </p>
+        </div>
+
+        <form id="customQuoteForm" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Seu Nome *</label>
+            <input type="text" id="quoteNome" required placeholder="Ex: Lucas Andrade"
+              class="w-full px-4 py-3 rounded-xl bg-moreira-dark border border-white/15 text-white text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Seu WhatsApp *</label>
+            <input type="text" id="quoteWhatsapp" required placeholder="(45) 99999-9999" maxlength="15"
+              class="w-full px-4 py-3 rounded-xl bg-moreira-dark border border-white/15 text-white text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Link do Arquivo STL ou Referência do Personagem *</label>
+            <input type="text" id="quoteReferencia" required placeholder="Ex: https://cults3d.com/... ou 'Busto Vegeta Majin 1/4'"
+              class="w-full px-4 py-3 rounded-xl bg-moreira-dark border border-white/15 text-white text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Altura Desejada (cm) *</label>
+            <input type="number" id="quoteAltura" required min="5" max="150" placeholder="Ex: 25"
+              class="w-full px-4 py-3 rounded-xl bg-moreira-dark border border-white/15 text-white text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Material Preferido *</label>
+            <select id="quoteMaterial" class="w-full px-4 py-3 rounded-xl bg-moreira-dark border border-white/15 text-white text-sm focus:outline-none focus:border-moreira-accent">
+              <option value="Resina 8K (Alta Definição)">Resina 8K (Alta Definição - Action Figures)</option>
+              <option value="PLA+ (Alta Resistência)">PLA+ (Alta Resistência - Peças Maiores / Decor)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Tipo de Acabamento *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-moreira-dark border border-white/15 cursor-pointer hover:border-moreira-accent">
+                <input type="radio" name="quoteAcabamento" value="Sem pintura (Primer Cinza)" checked class="accent-moreira-accent" />
+                <span class="text-sm font-medium">Sem pintura (Primer Cinza)</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-moreira-dark border border-white/15 cursor-pointer hover:border-moreira-accent">
+                <input type="radio" name="quoteAcabamento" value="Pintado à mão (Colecionador)" class="accent-moreira-accent" />
+                <span class="text-sm font-medium">Pintado à mão (Colecionador)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" id="btnSubmitQuote"
+              class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-sm uppercase tracking-wider transition flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-900/40">
+              <span>Solicitar Orçamento no WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ COMPLETO MOREIRAARTES -->
+  <footer class="bg-moreira-dark text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      
+      <!-- Coluna 1: Marca e Monograma -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#151924" stroke="#F59E0B" stroke-width="3.5"/>
+            <path d="M16 42V22L24 33L32 22V42" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M37 42L43 22L49 42M39 36H47" stroke="#F59E0B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <span class="font-display font-black text-lg text-white block leading-none">MOREIRA<span class="text-moreira-ember">ARTES</span></span>
+            <span class="text-[11px] uppercase tracking-widest text-slate-400">Action Figures & 3D</span>
+          </div>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Manufatura aditiva de precisão e pintura artesanal colecionável. Cada peça é produzida, curada e embalada individualmente.
+        </p>
+      </div>
+
+      <!-- Coluna 2: Links Institucionais (Modais Informativos) -->
+      <div>
+        <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Institucional</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><button data-info="prazos" class="info-modal-trigger hover:text-moreira-accent transition">Prazos de Produção 3D</button></li>
+          <li><button data-info="envio" class="info-modal-trigger hover:text-moreira-accent transition">Envio Blindado & Garantia</button></li>
+          <li><button data-info="tcc" class="info-modal-trigger hover:text-moreira-accent transition">Sobre o Projeto (TCC)</button></li>
+          <li><button id="btnOpenAdminFooter" class="text-slate-400 hover:text-moreira-accent transition">Área Admin</button></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Formas de Pagamento -->
+      <div>
+        <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Formas de Pagamento</h3>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-emerald-400">PIX (5% OFF)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Cartão até 10x</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Visa / Master</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Elo / Hyper</span>
+        </div>
+      </div>
+
+      <!-- Coluna 4: Redes Sociais -->
+      <div>
+        <h3 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Comunidade & Redes</h3>
+        <p class="text-sm text-slate-400 mb-4">Acompanhe os bastidores de impressão e pintura no nosso estúdio:</p>
+        <div class="flex items-center gap-3">
+          <a href="#orcamento-3d" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-moreira-ember hover:text-white border border-white/10 text-xs font-bold transition">Instagram</a>
+          <a href="#orcamento-3d" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-moreira-ember hover:text-white border border-white/10 text-xs font-bold transition">TikTok</a>
+          <a href="#orcamento-3d" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-600 hover:text-white border border-white/10 text-xs font-bold transition">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-6 px-4 text-center text-xs text-slate-500">
+      © 2026 MoreiraArtes | Action Figures & Peças 3D — Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE FIXO WHATSAPP -->
+  <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-xl shadow-emerald-900/30 flex items-center justify-center transition-transform hover:scale-110">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+  </a>
+
+  <!-- =====================================================================
+       CARRINHO LATERAL (DRAWER) COM BARRA DE PROGRESSO DE FRETE GRÁTIS
+       ===================================================================== -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabeçalho Carrinho -->
+    <div class="p-5 bg-moreira-dark text-white flex items-center justify-between">
+      <h3 class="font-display font-bold text-lg">Seu Carrinho 3D</h3>
+      <button id="btnCloseCart" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">✕</button>
+    </div>
+
+    <!-- Barra de Progresso Frete Grátis (Meta: R$ 499,00) -->
+    <div class="p-4 bg-amber-50 border-b border-amber-200/80">
+      <p id="freeShippingText" class="text-xs font-bold text-slate-800 mb-2">
+        Adicione R$ 499,00 para ganhar FRETE GRÁTIS!
+      </p>
+      <div class="w-full h-2.5 bg-amber-200/70 rounded-full overflow-hidden">
+        <div id="freeShippingBar" class="h-full bg-gradient-to-r from-moreira-accent to-moreira-ember transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Lista de Itens -->
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar">
+      <!-- Renderizado via app.js -->
+    </div>
+
+    <!-- Simulador de CEP + Resumo -->
+    <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-4">
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Simular Frete (CEP)</label>
+        <div class="flex gap-2">
+          <input id="cartCepInput" type="text" maxlength="9" placeholder="00000-000"
+            class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+          <button id="btnCalcShipping" type="button" class="px-4 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold hover:bg-slate-700">
+            Calcular
+          </button>
+        </div>
+        <p id="cartShippingResult" class="text-xs text-slate-600 mt-1.5 font-medium"></p>
+      </div>
+
+      <div class="space-y-1 text-sm border-t border-slate-200 pt-3">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Frete</span>
+          <span id="cartShippingValue" class="font-semibold">A calcular</span>
+        </div>
+        <div class="flex justify-between text-base font-display font-black text-moreira-dark pt-1">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button id="btnProceedCheckout" disabled
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-moreira-accent to-moreira-ember text-moreira-dark font-display font-extrabold text-sm uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-105 transition">
+        Finalizar Pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MODAL DE DETALHES DO PRODUTO (ESCOLHA DE ACABAMENTO + WHATSAPP)
+       ===================================================================== -->
+  <div id="productModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative animate-fade-in">
+      <button id="btnCloseProductModal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-slate-800 font-bold shadow hover:bg-slate-100">✕</button>
+      
+      <div class="bg-slate-900 flex items-center justify-center p-4">
+        <img id="modalProdImg" src="" alt="" class="w-full h-80 md:h-full object-cover rounded-2xl" />
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div>
+          <span id="modalProdFranquia" class="text-xs font-bold uppercase tracking-wider text-moreira-ember"></span>
+          <h3 id="modalProdNome" class="font-display font-black text-2xl text-moreira-dark mt-1"></h3>
+          
+          <div class="flex flex-wrap gap-2 mt-3 text-xs font-semibold">
+            <span id="modalProdMaterial" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"></span>
+            <span id="modalProdTamanho" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"></span>
+            <span id="modalProdPrazo" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800"></span>
+          </div>
+
+          <p id="modalProdDesc" class="text-sm text-slate-600 mt-4 leading-relaxed"></p>
+
+          <!-- Seleção de Acabamento -->
+          <div class="mt-5">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Escolha o Acabamento:</label>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-moreira-accent">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="productFinish" value="primer" checked class="accent-moreira-ember" />
+                  <div>
+                    <span class="block text-sm font-bold text-slate-800">Sem Pintura (Primer Cinza)</span>
+                    <span class="block text-xs text-slate-500">Pronta para você pintar</span>
+                  </div>
+                </div>
+                <span id="modalPriceBase" class="text-sm font-bold text-slate-900"></span>
+              </label>
+
+              <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 cursor-pointer hover:border-moreira-accent">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="productFinish" value="pintado" class="accent-moreira-ember" />
+                  <div>
+                    <span class="block text-sm font-bold text-slate-800">Pintado à Mão (Colecionador)</span>
+                    <span class="block text-xs text-slate-500">Pintura sombreada + verniz UV</span>
+                  </div>
+                </div>
+                <span id="modalPricePainted" class="text-sm font-bold text-moreira-ember"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2">
+          <button id="btnModalAddToCart" class="w-full py-3.5 rounded-xl bg-moreira-dark hover:bg-slate-800 text-white font-display font-bold text-sm uppercase tracking-wider transition">
+            Adicionar ao Carrinho
+          </button>
+          <a id="btnModalWhatsappQuestion" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full py-2.5 rounded-xl border border-emerald-600 text-emerald-700 hover:bg-emerald-50 font-semibold text-xs flex items-center justify-center gap-2 transition">
+            <span>Tirar dúvida sobre esta peça no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE CADASTRO RÁPIDO DE ENTREGA (CHECKOUT -> FIRESTORE + WHATSAPP)
+       ===================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      <button id="btnCloseCheckoutModal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-moreira-ember">Etapa Final</span>
+        <h3 class="font-display font-black text-2xl text-moreira-dark">Cadastro Rápido de Entrega</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Preencha seus dados para registrarmos o pedido e enviarmos o resumo para o WhatsApp da loja.</p>
+      </div>
+
+      <form id="checkoutForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nome Completo *</label>
+            <input type="text" id="chkNome" required placeholder="Nome e sobrenome"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">CPF *</label>
+            <input type="text" id="chkCpf" required maxlength="14" placeholder="000.000.000-00"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            <span id="cpfErrorMsg" class="text-[11px] text-moreira-crimson font-semibold hidden">CPF inválido. Verifique os dígitos.</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">WhatsApp de Contato *</label>
+            <input type="text" id="chkWhatsapp" required maxlength="15" placeholder="(00) 00000-0000"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+        </div>
+
+        <!-- Endereço via ViaCEP -->
+        <div class="pt-2 border-t border-slate-200">
+          <span class="block text-xs font-bold uppercase tracking-wider text-moreira-dark mb-3">Endereço de Entrega</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">CEP *</label>
+              <input type="text" id="chkCep" required maxlength="9" placeholder="00000-000"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Rua / Logradouro *</label>
+              <input type="text" id="chkRua" required placeholder="Preenchido pelo CEP..."
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Número *</label>
+              <input type="text" id="chkNumero" required placeholder="Ex: 123"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Complemento</label>
+              <input type="text" id="chkComplemento" placeholder="Apto, Bloco, Referência..."
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Bairro *</label>
+              <input type="text" id="chkBairro" required
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Cidade / UF *</label>
+              <input type="text" id="chkCidadeUf" required placeholder="Ex: Cascavel / PR"
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pagamento e Observações -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Forma de Pagamento *</label>
+            <select id="chkPagamento" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:outline-none focus:border-moreira-accent">
+              <option value="PIX (5% OFF)">PIX (5% de Desconto)</option>
+              <option value="Cartão de Crédito (até 10x)">Cartão de Crédito (até 10x)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Observações</label>
+            <input type="text" id="chkObs" placeholder="Ex: Embalar para presente"
+              class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+          </div>
+        </div>
+
+        <div class="bg-slate-100 p-4 rounded-2xl flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-700">Total Final do Pedido:</span>
+          <span id="chkFinalTotal" class="font-display font-black text-xl text-moreira-dark">R$ 0,00</span>
+        </div>
+
+        <button type="submit" id="btnConfirmOrder"
+          class="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-sm uppercase tracking-wider transition shadow-lg">
+          Confirmar Pedido e Enviar no WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL LOGIN ADMIN (FIREBASE AUTH)
+       ===================================================================== -->
+  <div id="adminLoginModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+      <button id="btnCloseAdminLogin" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-moreira-dark text-moreira-accent text-xs font-bold uppercase">Acesso Restrito</span>
+        <h3 class="font-display font-black text-2xl text-moreira-dark mt-2">Painel Administrativo</h3>
+        <p class="text-xs text-slate-500 mt-1">Autenticação via Firebase Authentication</p>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">E-mail do Administrador</label>
+          <input type="email" id="adminEmail" required placeholder="admin@moreiraartes.com"
+            class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Senha</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-moreira-accent" />
+        </div>
+        <p id="adminLoginError" class="text-xs text-moreira-crimson font-semibold hidden"></p>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-moreira-dark hover:bg-slate-800 text-white font-display font-bold text-sm uppercase tracking-wider transition">
+          Entrar no Painel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL PAINEL ADMINISTRATIVO TCC (3 ABAS COMPLETAS)
+       ===================================================================== -->
+  <div id="adminDashboardModal" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-6xl w-full min-h-[80vh] max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Header Admin -->
+      <div class="bg-moreira-dark text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display font-black text-lg sm:text-xl flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            Painel de Gestão — MoreiraArtes TCC
+          </h3>
+          <p id="adminUserEmailBadge" class="text-xs text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="btnAdminLogout" class="px-3.5 py-1.5 rounded-lg bg-moreira-crimson/20 text-moreira-crimson hover:bg-moreira-crimson hover:text-white text-xs font-bold transition">
+            Sair
+          </button>
+          <button id="btnCloseAdminDash" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- Abas de Navegação -->
+      <div class="bg-slate-100 px-6 pt-3 border-b border-slate-200 flex gap-2 overflow-x-auto">
+        <button data-tab="tab-produtos" class="admin-tab-btn active px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-moreira-dark border-t border-x border-slate-200">
+          1. Cadastrar / Gerenciar Produtos
+        </button>
+        <button data-tab="tab-pedidos" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-moreira-dark">
+          2. Pedidos Recebidos
+        </button>
+        <button data-tab="tab-orcamentos" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-moreira-dark">
+          3. Orçamentos Sob Medida
+        </button>
+      </div>
+
+      <!-- Conteúdo das Abas -->
+      <div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+        
+        <!-- ABA 1: CRUD PRODUTOS -->
+        <div id="tab-produtos" class="admin-tab-content grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <form id="adminProductForm" class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3.5 h-fit">
+            <h4 id="adminFormTitle" class="font-display font-bold text-base text-moreira-dark">Cadastrar Nova Peça 3D</h4>
+            <input type="hidden" id="prodEditId" />
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nome da Peça *</label>
+              <input type="text" id="prodNome" required placeholder="Ex: Goku Super Saiyajin Diorama"
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Preço Base (Primer) R$ *</label>
+                <input type="number" step="0.01" id="prodPreco" required placeholder="249.90"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Adicional Pintura R$ *</label>
+                <input type="number" step="0.01" id="prodAdicionalPintura" required value="120.00"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Franquia / Categoria *</label>
+                <select id="prodFranquia" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                  <option value="Dragon Ball">Dragon Ball</option>
+                  <option value="Naruto">Naruto</option>
+                  <option value="One Piece">One Piece</option>
+                  <option value="Demon Slayer">Demon Slayer</option>
+                  <option value="Marvel/DC">Marvel/DC</option>
+                  <option value="Jujutsu Kaisen">Jujutsu Kaisen</option>
+                  <option value="Peças 3D Custom">Peças 3D Custom</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Material *</label>
+                <select id="prodMaterial" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                  <option value="Resina 8K">Resina 8K</option>
+                  <option value="PLA+">PLA+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Escala / Tamanho *</label>
+                <input type="text" id="prodTamanho" required placeholder="Ex: 1/6 - 28cm"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Prazo Produção *</label>
+                <input type="text" id="prodPrazo" required placeholder="Ex: 5 dias úteis"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+            </div>
+
+           <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Imagem da Peça (Arquivo do PC ou Link) *</label>
+              
+              <!-- Botão para escolher imagem direto do computador -->
+              <input type="file" id="prodImagemFile" accept="image/*"
+                class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-moreira-dark file:text-white hover:file:bg-slate-800 cursor-pointer mb-2" />
+              
+              <!-- Campo de URL (preenchido automaticamente ao escolher arquivo ou colar link) -->
+              <input type="text" id="prodImagem" required placeholder="Ou cole uma URL (https://...)"
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              
+              <div class="mt-2 h-28 rounded-xl bg-slate-200 overflow-hidden flex items-center justify-center border border-slate-300">
+                <img id="prodImgPreview" src="" alt="Pré-visualização" class="h-full w-full object-cover hidden" />
+                <span id="prodImgPlaceholder" class="text-xs text-slate-500">Pré-visualização da imagem ao vivo</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Descrição Técnica</label>
+              <textarea id="prodDescricao" rows="2" placeholder="Detalhes da escultura, base temática..."
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm"></textarea>
+            </div>
+
+            <div class="flex gap-2 pt-1">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-moreira-dark text-white font-bold text-xs uppercase hover:bg-slate-800">
+                Salvar Peça
+              </button>
+              <button type="button" id="btnCancelEditProd" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">
+                Cancelar
+              </button>
+            </div>
+          </form>
+
+          <div class="lg:col-span-7 space-y-3">
+            <h4 class="font-display font-bold text-base text-moreira-dark">Peças Cadastradas no Firestore</h4>
+            <div id="adminProductsList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- ABA 2: PEDIDOS RECEBIDOS -->
+        <div id="tab-pedidos" class="admin-tab-content hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-bold text-base text-moreira-dark">Pedidos Registrados no Checkout</h4>
+            <button id="btnRefreshOrders" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold">Atualizar Lista</button>
+          </div>
+          <div id="adminOrdersList" class="space-y-4"></div>
+        </div>
+
+        <!-- ABA 3: ORÇAMENTOS SOB MEDIDA -->
+        <div id="tab-orcamentos" class="admin-tab-content hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-bold text-base text-moreira-dark">Solicitações de Orçamento 3D</h4>
+            <button id="btnRefreshQuotes" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold">Atualizar Lista</button>
+          </div>
+          <div id="adminQuotesList" class="space-y-4"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INSTITUCIONAL (PRAZOS, ENVIO BLINDADO, SOBRE O TCC) -->
+  <div id="infoModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl relative">
+      <button id="btnCloseInfoModal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
+      <h3 id="infoModalTitle" class="font-display font-black text-xl text-moreira-dark mb-3"></h3>
+      <div id="infoModalBody" class="text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Script Principal Modular -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
