@@ -109,73 +109,107 @@
     </div>
   </header>
 
-<!-- BANNER HERO FULL-WIDTH (METADE SUPERIOR ANÚNCIO NÍTIDO + METADE INFERIOR TEXTOS) -->
-  <section class="relative bg-moreira-dark text-white overflow-hidden min-h-[540px] lg:min-h-[620px] flex flex-col justify-end border-b border-white/10">
-    
-    <!-- CARROSSEL DE FUNDO (DE FORA A FORA) -->
-    <div id="heroCarousel" class="absolute inset-0 z-0">
+  <!-- BANNER HERO ESCURO COM PEDESTAL SVG -->
+  <section class="relative bg-moreira-dark text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(234,88,12,0.22),transparent_55%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
-      <!-- SLIDE 1: Fundo Oficial MoreiraArtes -->
-      <div class="hero-slide transition-opacity duration-700 absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(234,88,12,0.32),transparent_65%)]"></div>
-
-      <!-- SLIDE 2: Fundo Destaque / Atmosfera Estúdio -->
-      <div class="hero-slide hidden transition-opacity duration-700 absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(245,158,11,0.28),transparent_65%)]"></div>
-
-      <!-- SLIDE 3: Imagem de Anúncio / Parceiro Cadastrada no Admin (100% Visível no Topo) -->
-      <div class="hero-slide hidden transition-opacity duration-700 absolute inset-0">
-        <img id="partnerSlideImg" src="" alt="Banner Parceiro" class="hidden w-full h-full object-cover object-top" />
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(225,29,72,0.25),transparent_65%)]"></div>
-        
-      <!-- SLIDE 3: Imagem de Anúncio / Parceiro Cadastrada no Admin (100% Visível no Topo) -->
-      <div class="hero-slide hidden transition-opacity duration-700 absolute inset-0">
-        <img id="partnerSlideImg" src="" alt="Banner Parceiro" class="hidden w-full h-full object-cover object-top" />
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(225,29,72,0.25),transparent_65%)]"></div>
-        
-        <!-- Troque apenas 5545999999999 pelo seu número de WhatsApp com DDD -->
-        <a id="partnerSlideLink" href="https://wa.me/5545999865756?text=Ol%C3%A1!%20Vi%20o%20espa%C3%A7o%20de%20parcerias%20no%20site%20MoreiraArtes%20e%20gostaria%20de%20saber%20como%20anunciar." target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 absolute top-5 right-5 sm:right-8 z-20 px-4 py-2 rounded-full bg-black/75 hover:bg-black backdrop-blur-md border border-white/20 text-xs text-white shadow-lg transition">
-          <span id="partnerSlideTag" class="px-2 py-0.5 rounded bg-moreira-accent text-moreira-dark font-extrabold text-[10px] uppercase">Parceiro</span>
-          <span id="partnerSlideTitle" class="font-semibold max-w-[200px] sm:max-w-[280px] truncate">Seja um Parceiro • Anuncie Aqui</span>
-          <span id="partnerSlideDesc" class="hidden"></span>
-        </a>
-      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-moreira-accent text-xs font-bold uppercase tracking-wider">
+          Estúdio de Impressão 3D & Pintura Colecionador
+        </div>
+        <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-tight">
+          Esculturas 3D com <span class="text-transparent bg-clip-text bg-gradient-to-r from-moreira-accent via-moreira-ember to-moreira-crimson">nível de museu</span> na sua estante.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Peças impressas sob demanda em <strong>Resina 8K de alta precisão</strong> ou <strong>PLA+ reforçado</strong>. Escolha entre acabamento em primer cinza para customização ou pintura artesanal sombreada à mão.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#catalogo" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-moreira-accent to-moreira-ember text-moreira-dark font-display font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition shadow-lg shadow-moreira-ember/25">
+            Explorar Catálogo
+          </a>
+          <a href="#orcamento-3d" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm uppercase tracking-wider transition">
+            Orçar Arquivo STL
+          </a>
+        </div>
       </div>
 
-      <!-- Degradê Vertical: Transparente na metade de cima (mostra o anúncio) e escuro embaixo (lê o texto) -->
-      <div class="absolute inset-0 bg-gradient-to-t from-moreira-dark via-moreira-dark/85 to-transparent pointer-events-none"></div>
+  <!-- Banner Rotativo: Identidade MA 3D, Destaques & Espaço Parceiros -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div id="heroCarousel" class="relative w-80 sm:w-96 h-80 rounded-3xl bg-slate-900/80 border border-white/15 p-5 shadow-2xl overflow-hidden flex flex-col justify-between">
+          
+          <!-- SLIDE 1: Identidade Original MA 3D -->
+          <div class="hero-slide transition-opacity duration-500 flex flex-col items-center justify-center h-full">
+            <svg class="w-56 h-56 pedestal-glow" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,35 75,215 245,215" fill="url(#beamGrad)" opacity="0.35"/>
+              <ellipse cx="160" cy="195" rx="95" ry="24" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <ellipse cx="160" cy="150" rx="72" ry="18" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <polygon points="160,72 212,102 212,162 160,192 108,162 108,102" fill="#151924" stroke="#F59E0B" stroke-width="2.5"/>
+              <polyline points="108,102 160,132 212,102" stroke="#EA580C" stroke-width="2"/>
+              <line x1="160" y1="132" x2="160" y2="192" stroke="#E11D48" stroke-width="2"/>
+              <text x="160" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="2">MA 3D</text>
+              <ellipse cx="160" cy="222" rx="108" ry="26" fill="#1E2433" stroke="#F59E0B" stroke-width="2.5"/>
+              <path d="M52 222V248C52 263 100 275 160 275C220 275 268 263 268 248V222" fill="#0F131C" stroke="#EA580C" stroke-width="2.5"/>
+              <ellipse cx="160" cy="248" rx="108" ry="26" stroke="#E11D48" stroke-width="1.5" opacity="0.7"/>
+              <defs>
+                <linearGradient id="beamGrad" x1="160" y1="35" x2="160" y2="215" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#0B0D13" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-moreira-accent mt-1">Estúdio Oficial • Alta Resolução</span>
+          </div>
 
-      <!-- Indicadores (Bolinhas de navegação na base) -->
-      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
-        <button type="button" data-slide="0" class="hero-dot w-7 h-1.5 rounded-full bg-moreira-accent transition-all" aria-label="Slide 1"></button>
-        <button type="button" data-slide="1" class="hero-dot w-2.5 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 2"></button>
-        <button type="button" data-slide="2" class="hero-dot w-2.5 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 3"></button>
+          <!-- SLIDE 2: Destaque / Vantagem da Loja -->
+          <div class="hero-slide hidden transition-opacity duration-500 flex-col justify-between h-full p-2 text-left">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+                Benefício Exclusivo
+              </span>
+              <h3 class="font-display font-black text-xl text-white mt-3 leading-snug">
+                Frete Grátis em pedidos acima de R$ 499
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Combine peças em Resina 8K ou garanta sua Action Figure com pintura artesanal sombreada à mão e embalagem reforçada.
+              </p>
+            </div>
+            <a href="#catalogo" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-moreira-accent text-moreira-dark font-display font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition">
+              Ver Peças em Destaque
+            </a>
+          </div>
+
+         <!-- SLIDE 3: Espaço Futuro para Parceiros / Anúncios -->
+          <div class="hero-slide hidden transition-opacity duration-500 flex-col justify-between h-full p-2 text-left border border-dashed border-white/15 rounded-2xl bg-white/[0.02]">
+            <div>
+              <div class="flex items-center justify-between">
+                <span id="partnerSlideTag" class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  Espaço Parceiro
+                </span>
+                <span class="text-[10px] text-slate-500 font-semibold">Publicidade</span>
+              </div>
+              <img id="partnerSlideImg" src="" alt="" class="hidden w-full h-24 object-cover rounded-xl mt-2.5 border border-white/10" />
+              <h3 id="partnerSlideTitle" class="font-display font-bold text-lg text-white mt-2.5 leading-snug line-clamp-2">
+                Sua marca geek ou estúdio aqui
+              </h3>
+              <p id="partnerSlideDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                Espaço reservado para lojas parceiras de colecionáveis, insumos 3D, eventos e cultura pop.
+              </p>
+            </div>
+            <a id="partnerSlideLink" href="#orcamento-3d" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs uppercase tracking-wider transition">
+              Seja um Parceiro
+            </a>
+          </div>
+
+          <!-- Indicadores (Bolinhas de navegação) -->
+          <div class="flex items-center justify-center gap-2 pt-2 z-10">
+            <button type="button" data-slide="0" class="hero-dot w-6 h-1.5 rounded-full bg-moreira-accent transition-all" aria-label="Slide 1"></button>
+            <button type="button" data-slide="1" class="hero-dot w-2 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 2"></button>
+            <button type="button" data-slide="2" class="hero-dot w-2 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 3"></button>
+          </div>
+        </div>
       </div>
     </div>
-
-    <!-- ESCRITAS PRINCIPAIS POSICIONADAS NA METADE INFERIOR -->
-    <div class="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-52 sm:pt-60 lg:pt-68 pb-14 relative z-10 text-center space-y-5">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-xs border border-white/15 text-moreira-accent text-xs font-bold uppercase tracking-wider">
-        Estúdio de Impressão 3D & Pintura Colecionador
-      </div>
-      
-      <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
-        Esculturas 3D com <span class="text-transparent bg-clip-text bg-gradient-to-r from-moreira-accent via-moreira-ember to-moreira-crimson">nível de museu</span> na sua estante.
-      </h1>
-      
-      <p class="text-slate-200 text-sm sm:text-base lg:text-lg max-w-3xl mx-auto leading-relaxed">
-        Peças impressas sob demanda em <strong>Resina 8K de alta precisão</strong> ou <strong>PLA+ reforçado</strong>. Escolha entre acabamento em primer cinza para customização ou pintura artesanal sombreada à mão.
-      </p>
-      
-      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-        <a href="#catalogo" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-moreira-accent to-moreira-ember text-moreira-dark font-display font-extrabold text-sm uppercase tracking-wider hover:brightness-110 transition shadow-lg shadow-moreira-ember/25">
-          Explorar Catálogo
-        </a>
-        <a href="#orcamento-3d" class="px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 backdrop-blur-xs border border-white/20 text-white font-display font-bold text-sm uppercase tracking-wider transition">
-          Orçar Arquivo STL
-        </a>
-      </div>
-    </div>
-
   </section>
 
   <!-- VITRINE PÚBLICA & FILTROS -->
