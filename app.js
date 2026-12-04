@@ -1126,3 +1126,167 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// =========================================================================
+// CARROSSEL DO TOPO (IDENTIDADE MA 3D + DESTAQUES + ESPAÇO PARCEIROS)
+// =========================================================================
+(function initHeroCarousel() {
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".hero-dot");
+  if (!slides.length) return;
+
+  let current = 0;
+
+  function showSlide(index) {
+    current = index;
+    slides.forEach((slide, i) => {
+      if (i === current) {
+        slide.classList.remove("hidden");
+        slide.classList.add("flex");
+      } else {
+        slide.classList.add("hidden");
+        slide.classList.remove("flex");
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      if (i === current) {
+        dot.classList.remove("w-2", "bg-white/30");
+        dot.classList.add("w-6", "bg-moreira-accent");
+      } else {
+        dot.classList.remove("w-6", "bg-moreira-accent");
+        dot.classList.add("w-2", "bg-white/30");
+      }
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => showSlide(Number(dot.dataset.slide)));
+  });
+
+  setInterval(() => {
+    showSlide((current + 1) % slides.length);
+  }, 5000);
+})();
+
+// =========================================================================
+// GERENCIAMENTO DE PARCEIRO / BANNER NO CARROSSEL (FIRESTORE)
+// =========================================================================
+let activePartnerDocId = null;
+
+function applyPartnerToCarousel(data) {
+  const tagEl = document.getElementById("partnerSlideTag");
+  const imgEl = document.getElementById("partnerSlideImg");
+  const titleEl = document.getElementById("partnerSlideTitle");
+  const descEl = document.getElementById("partnerSlideDesc");
+  const linkEl = document.getElementById("partnerSlideLink");
+  if (!titleEl || !linkEl) return;
+
+  if (data && data.titulo) {
+    if (tagEl) tagEl.textContent = data.tag || "Parceiro Oficial";
+    titleEl.textContent = data.titulo;
+    if (descEl) descEl.textContent = data.descricao || "";
+    linkEl.textContent = data.textoBotao || "Conhecer Parceiro";
+    linkEl.href = data.url || "#orcamento-3d";
+    linkEl.target = data.url && data.url.startsWith("http") ? "_blank" : "_self";
+    linkEl.rel = "noopener noreferrer";
+
+    if (imgEl && data.imagemUrl) {
+      imgEl.src = data.imagemUrl;
+      imgEl.classList.remove("hidden");
+      if (descEl) descEl.classList.add("hidden");
+    } else if (imgEl) {
+      imgEl.classList.add("hidden");
+      if (descEl) descEl.classList.remove("hidden");
+    }
+  } else {
+    if (tagEl) tagEl.textContent = "Espaço Parceiro";
+    titleEl.textContent = "Sua marca geek ou estúdio aqui";
+    if (descEl) {
+      descEl.textContent = "Espaço reservado para lojas parceiras de colecionáveis, insumos 3D, eventos e cultura pop.";
+      descEl.classList.remove("hidden");
+    }
+    if (imgEl) imgEl.classList.add("hidden");
+    linkEl.textContent = "Seja um Parceiro";
+    linkEl.href = "#orcamento-3d";
+    linkEl.target = "_self";
+  }
+}
+
+async function loadPartnerBanner() {
+  try {
+    const snap = await getDocs(collection(db, "parceiros"));
+    if (!snap.empty) {
+      const firstDoc = snap.docs[0];
+      activePartnerDocId = firstDoc.id;
+      const data = firstDoc.data();
+      applyPartnerToCarousel(data);
+
+      if (document.getElementById("partnerTitle")) {
+        document.getElementById("partnerTag").value = data.tag || "Parceiro Oficial";
+        document.getElementById("partnerBtnText").value = data.textoBotao || "Conhecer Loja";
+        document.getElementById("partnerTitle").value = data.titulo || "";
+        document.getElementById("partnerDesc").value = data.descricao || "";
+        document.getElementById("partnerUrl").value = data.url || "";
+        document.getElementById("partnerImageUrl").value = data.imagemUrl || "";
+      }
+    } else {
+      activePartnerDocId = null;
+      applyPartnerToCarousel(null);
+    }
+  } catch (err) {
+    console.warn("Aviso ao carregar parceiro:", err);
+  }
+}
+
+const partnerForm = document.getElementById("adminPartnerForm");
+if (partnerForm) {
+  partnerForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      tag: document.getElementById("partnerTag").value.trim(),
+      textoBotao: document.getElementById("partnerBtnText").value.trim(),
+      titulo: document.getElementById("partnerTitle").value.trim(),
+      descricao: document.getElementById("partnerDesc").value.trim(),
+      url: document.getElementById("partnerUrl").value.trim(),
+      imagemUrl: document.getElementById("partnerImageUrl").value.trim(),
+      updatedAt: serverTimestamp()
+    };
+
+    try {
+      if (activePartnerDocId) {
+        await updateDoc(doc(db, "parceiros", activePartnerDocId), payload);
+      } else {
+        const ref = await addDoc(collection(db, "parceiros"), payload);
+        activePartnerDocId = ref.id;
+      }
+      applyPartnerToCarousel(payload);
+      alert("Anúncio de parceiro publicado no topo do site com sucesso!");
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao salvar parceiro. Verifique as regras do Firestore para a coleção 'parceiros'.");
+    }
+  });
+}
+
+const btnResetPartner = document.getElementById("btnResetPartner");
+if (btnResetPartner) {
+  btnResetPartner.addEventListener("click", async () => {
+    if (!confirm("Deseja remover o anúncio atual e voltar para o card padrão 'Seja um Parceiro'?")) return;
+    try {
+      if (activePartnerDocId) {
+        await deleteDoc(doc(db, "parceiros", activePartnerDocId));
+        activePartnerDocId = null;
+      }
+      partnerForm?.reset();
+      applyPartnerToCarousel(null);
+      alert("Espaço restaurado para o padrão!");
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao restaurar padrão.");
+    }
+  });
+}
+
+// Carrega o parceiro ao abrir o site
+loadPartnerBanner();

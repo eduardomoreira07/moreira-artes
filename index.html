@@ -134,37 +134,81 @@
         </div>
       </div>
 
-      <!-- Pedestal 3D Holográfico em SVG -->
+  <!-- Banner Rotativo: Identidade MA 3D, Destaques & Espaço Parceiros -->
       <div class="lg:col-span-5 flex justify-center">
-        <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-          <svg class="w-full h-full pedestal-glow" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Feixes de luz da impressora 3D -->
-            <polygon points="160,35 75,215 245,215" fill="url(#beamGrad)" opacity="0.35"/>
-            <!-- Anéis holográficos -->
-            <ellipse cx="160" cy="195" rx="95" ry="24" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <ellipse cx="160" cy="150" rx="72" ry="18" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <!-- Cubo / Poliedro 3D central -->
-            <polygon points="160,72 212,102 212,162 160,192 108,162 108,102" fill="#151924" stroke="#F59E0B" stroke-width="2.5"/>
-            <polyline points="108,102 160,132 212,102" stroke="#EA580C" stroke-width="2"/>
-            <line x1="160" y1="132" x2="160" y2="192" stroke="#E11D48" stroke-width="2"/>
-            <!-- Monograma MA no núcleo -->
-            <text x="160" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="2">MA 3D</text>
-            <!-- Base Pedestal Metálico -->
-            <ellipse cx="160" cy="222" rx="108" ry="26" fill="#1E2433" stroke="#F59E0B" stroke-width="2.5"/>
-            <path d="M52 222V248C52 263 100 275 160 275C220 275 268 263 268 248V222" fill="#0F131C" stroke="#EA580C" stroke-width="2.5"/>
-            <ellipse cx="160" cy="248" rx="108" ry="26" stroke="#E11D48" stroke-width="1.5" opacity="0.7"/>
-            <defs>
-              <linearGradient id="beamGrad" x1="160" y1="35" x2="160" y2="215" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#F59E0B"/>
-                <stop offset="100%" stop-color="#0B0D13" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-      </div>
+        <div id="heroCarousel" class="relative w-80 sm:w-96 h-80 rounded-3xl bg-slate-900/80 border border-white/15 p-5 shadow-2xl overflow-hidden flex flex-col justify-between">
+          
+          <!-- SLIDE 1: Identidade Original MA 3D -->
+          <div class="hero-slide transition-opacity duration-500 flex flex-col items-center justify-center h-full">
+            <svg class="w-56 h-56 pedestal-glow" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,35 75,215 245,215" fill="url(#beamGrad)" opacity="0.35"/>
+              <ellipse cx="160" cy="195" rx="95" ry="24" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <ellipse cx="160" cy="150" rx="72" ry="18" stroke="#EA580C" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <polygon points="160,72 212,102 212,162 160,192 108,162 108,102" fill="#151924" stroke="#F59E0B" stroke-width="2.5"/>
+              <polyline points="108,102 160,132 212,102" stroke="#EA580C" stroke-width="2"/>
+              <line x1="160" y1="132" x2="160" y2="192" stroke="#E11D48" stroke-width="2"/>
+              <text x="160" y="122" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="16" letter-spacing="2">MA 3D</text>
+              <ellipse cx="160" cy="222" rx="108" ry="26" fill="#1E2433" stroke="#F59E0B" stroke-width="2.5"/>
+              <path d="M52 222V248C52 263 100 275 160 275C220 275 268 263 268 248V222" fill="#0F131C" stroke="#EA580C" stroke-width="2.5"/>
+              <ellipse cx="160" cy="248" rx="108" ry="26" stroke="#E11D48" stroke-width="1.5" opacity="0.7"/>
+              <defs>
+                <linearGradient id="beamGrad" x1="160" y1="35" x2="160" y2="215" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#0B0D13" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-moreira-accent mt-1">Estúdio Oficial • Alta Resolução</span>
+          </div>
 
-    </div>
-  </section>
+          <!-- SLIDE 2: Destaque / Vantagem da Loja -->
+          <div class="hero-slide hidden transition-opacity duration-500 flex-col justify-between h-full p-2 text-left">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+                Benefício Exclusivo
+              </span>
+              <h3 class="font-display font-black text-xl text-white mt-3 leading-snug">
+                Frete Grátis em pedidos acima de R$ 499
+              </h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                Combine peças em Resina 8K ou garanta sua Action Figure com pintura artesanal sombreada à mão e embalagem reforçada.
+              </p>
+            </div>
+            <a href="#catalogo" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-moreira-accent text-moreira-dark font-display font-extrabold text-xs uppercase tracking-wider hover:brightness-110 transition">
+              Ver Peças em Destaque
+            </a>
+          </div>
+
+         <!-- SLIDE 3: Espaço Futuro para Parceiros / Anúncios -->
+          <div class="hero-slide hidden transition-opacity duration-500 flex-col justify-between h-full p-2 text-left border border-dashed border-white/15 rounded-2xl bg-white/[0.02]">
+            <div>
+              <div class="flex items-center justify-between">
+                <span id="partnerSlideTag" class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  Espaço Parceiro
+                </span>
+                <span class="text-[10px] text-slate-500 font-semibold">Publicidade</span>
+              </div>
+              <img id="partnerSlideImg" src="" alt="" class="hidden w-full h-24 object-cover rounded-xl mt-2.5 border border-white/10" />
+              <h3 id="partnerSlideTitle" class="font-display font-bold text-lg text-white mt-2.5 leading-snug line-clamp-2">
+                Sua marca geek ou estúdio aqui
+              </h3>
+              <p id="partnerSlideDesc" class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                Espaço reservado para lojas parceiras de colecionáveis, insumos 3D, eventos e cultura pop.
+              </p>
+            </div>
+            <a id="partnerSlideLink" href="#orcamento-3d" class="inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs uppercase tracking-wider transition">
+              Seja um Parceiro
+            </a>
+          </div>
+
+          <!-- Indicadores (Bolinhas de navegação) -->
+          <div class="flex items-center justify-center gap-2 pt-2 z-10">
+            <button type="button" data-slide="0" class="hero-dot w-6 h-1.5 rounded-full bg-moreira-accent transition-all" aria-label="Slide 1"></button>
+            <button type="button" data-slide="1" class="hero-dot w-2 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 2"></button>
+            <button type="button" data-slide="2" class="hero-dot w-2 h-1.5 rounded-full bg-white/30 hover:bg-white/60 transition-all" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>    
 
   <!-- VITRINE PÚBLICA & FILTROS -->
   <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -638,6 +682,9 @@
         <button data-tab="tab-orcamentos" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-moreira-dark">
           3. Orçamentos Sob Medida
         </button>
+        <button data-tab="tab-parceiros" class="admin-tab-btn px-4 py-2.5 rounded-t-xl font-semibold text-xs sm:text-sm text-slate-600 hover:text-moreira-dark">
+        4. Banners & Parceiros
+        </button>
       </div>
 
       <!-- Conteúdo das Abas -->
@@ -759,7 +806,64 @@
           </div>
           <div id="adminQuotesList" class="space-y-4"></div>
         </div>
+<!-- ABA 4: BANNERS & PARCEIROS -->
+        <div id="tab-parceiros" class="admin-tab-content hidden max-w-2xl mx-auto">
+          <form id="adminPartnerForm" class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-display font-bold text-base text-moreira-dark">Anúncio / Parceiro no Carrossel do Topo</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Se quiser voltar ao padrão, basta clicar em "Restaurar Padrão".</p>
+              </div>
+            </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Etiqueta (Tag) *</label>
+                <input type="text" id="partnerTag" required value="Parceiro Oficial" placeholder="Ex: Parceiro Oficial"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Texto do Botão *</label>
+                <input type="text" id="partnerBtnText" required value="Conhecer Loja" placeholder="Ex: Acessar Site"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Título do Anúncio *</label>
+              <input type="text" id="partnerTitle" required placeholder="Ex: Loja Geek Cascavel — 10% OFF com cupom MOREIRA"
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Descrição Curta *</label>
+              <textarea id="partnerDesc" rows="2" required placeholder="Ex: Quadros decorativos, mangás e acessórios colecionáveis com entrega rápida."
+                class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Link de Destino (URL) *</label>
+                <input type="url" id="partnerUrl" required placeholder="https://instagram.com/parceiro"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">URL da Imagem/Banner (Opcional)</label>
+                <input type="url" id="partnerImageUrl" placeholder="https://... (deixe vazio se não tiver)"
+                  class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-moreira-dark hover:bg-slate-800 text-white font-display font-bold text-xs uppercase tracking-wider transition">
+                Salvar & Publicar no Topo
+              </button>
+              <button type="button" id="btnResetPartner" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs uppercase tracking-wider transition">
+                Restaurar Padrão
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
