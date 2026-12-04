@@ -1023,7 +1023,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Admin Auth & Dashboard
   document.getElementById("btnOpenAdminHeader").addEventListener("click", openAdminArea);
-  document.getElementById("btnOpenAdminFooter").addEventListener("click", openAdminArea);
   document.getElementById("btnCloseAdminLogin").addEventListener("click", () => {
     document.getElementById("adminLoginModal").classList.add("hidden");
     document.getElementById("adminLoginModal").classList.remove("flex");
