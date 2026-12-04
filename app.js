@@ -82,10 +82,16 @@ function maskCEP(v) {
 }
 
 function openWhatsApp(phone, message) {
-  const cleanPhone = String(phone).replace(/\D/g, "");
+  const cleanPhone = String(phone || "").replace(/\D/g, "");
+  if (!cleanPhone) {
+    alert("Número de WhatsApp da loja não configurado no arquivo firebase.js.");
+    return;
+  }
   const finalPhone = cleanPhone.startsWith("55") ? cleanPhone : `55${cleanPhone}`;
   const url = `https://wa.me/${finalPhone}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+  
+  // Redireciona na mesma aba para evitar bloqueio de pop-up em celulares e navegadores
+  window.location.href = url;
 }
 
 // =========================================================================
@@ -571,7 +577,7 @@ async function handleCheckoutSubmit(e) {
         `• *Pagamento:* ${pagamento}\n` +
         `• *Obs:* ${observacoes || "Nenhuma"}\n` +
         `• *TOTAL FINAL:* *${formatBRL(finalTotal)}*`;
-        
+
     // Limpa carrinho e fecha modal
     cart = [];
     saveCart();
@@ -593,18 +599,19 @@ async function handleCheckoutSubmit(e) {
 // =========================================================================
 // 4. ENCOMENDAS PERSONALIZADAS (ORÇAMENTO 3D -> FIRESTORE + WHATSAPP)
 // =========================================================================
+
 async function handleQuoteSubmit(e) {
   e.preventDefault();
   const btn = document.getElementById("btnSubmitQuote");
   btn.disabled = true;
-  btn.textContent = "Salvando orçamento...";
+  btn.textContent = "Enviando orçamento...";
 
   const nome = document.getElementById("quoteNome").value.trim();
   const whatsapp = document.getElementById("quoteWhatsapp").value.trim();
   const referencia = document.getElementById("quoteReferencia").value.trim();
   const altura = document.getElementById("quoteAltura").value.trim();
   const material = document.getElementById("quoteMaterial").value;
-  const acabamento = document.querySelector('input[name="quoteAcabamento"]:checked').value;
+  const acabamento = document.querySelector('input[name="quoteAcabamento"]:checked')?.value || "A definir";
 
   const orcamentoData = {
     nome,
@@ -618,29 +625,27 @@ async function handleQuoteSubmit(e) {
     criadoEm: serverTimestamp()
   };
 
+  const msg =
+    `*SOLICITACAO DE ORCAMENTO 3D - MOREIRAARTES*\n` +
+    `--------------------\n` +
+    `• *Cliente:* ${nome}\n` +
+    `• *WhatsApp:* ${whatsapp}\n` +
+    `• *STL / Referencia:* ${referencia}\n` +
+    `• *Altura Desejada:* ${altura} cm\n` +
+    `• *Material:* ${material}\n` +
+    `• *Acabamento:* ${acabamento}\n` +
+    `--------------------\n` +
+    `Gostaria de saber o valor e prazo de producao para esta peca!`;
+
   try {
     await addDoc(collection(db, "orcamentos"), orcamentoData);
-
-    const msg =
-      `🛠️ *SOLICITAÇÃO DE ORÇAMENTO 3D — MOREIRAARTES*\n` +
-      `━━━━━━━━━━━━━━━━━━━━\n` +
-      `👤 *Nome:* ${nome}\n` +
-      `📱 *WhatsApp:* ${whatsapp}\n` +
-      `🔗 *STL / Referência:* ${referencia}\n` +
-      `📏 *Altura Desejada:* ${altura} cm\n` +
-      `🧪 *Material:* ${material}\n` +
-      `🎨 *Acabamento:* ${acabamento}\n` +
-      `━━━━━━━━━━━━━━━━━━━━\n` +
-      `Gostaria de saber o valor e prazo de produção para esta peça!`;
-
-    document.getElementById("customQuoteForm").reset();
-    openWhatsApp(WHATSAPP_LOJA, msg);
   } catch (err) {
-    console.error("Erro ao salvar orçamento:", err);
-    alert("Não foi possível registrar o orçamento. Verifique a configuração do Firebase.");
+    console.warn("Aviso ao registrar no Firestore (seguindo para o WhatsApp):", err);
   } finally {
+    document.getElementById("customQuoteForm").reset();
     btn.disabled = false;
     btn.textContent = "Solicitar Orçamento no WhatsApp";
+    openWhatsApp(WHATSAPP_LOJA, msg);
   }
 }
 
